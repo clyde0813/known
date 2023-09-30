@@ -24,7 +24,7 @@ def get_secret(setting):
 SECRET_KEY = get_secret("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*', 'known.kr']
 
@@ -82,6 +82,11 @@ DATABASES = {
         'PASSWORD': get_secret('PASSWORD'),
         'HOST': get_secret('HOST'),
         'PORT': get_secret('PORT'),
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            'charset': 'utf8mb4',
+            'use_unicode': True,
+        },
     },
 }
 
