@@ -32,7 +32,7 @@
         }
 
         h4 {
-            margin-bottom: 0.5vh;
+            margin-bottom: 1.2vh;
         }
 
         a {
@@ -45,7 +45,7 @@
 <div class="container">
     <h1>List of Results</h1>
     {% for data in objects %}
-        <h4><a href="{% url 'hosting_detail' data.path %}">{{ forloop.counter }}. {{ data.path }}</a></h4>
+        <h5><a href="{% url 'hosting_detail' data.path %}">{{ forloop.counter }}.  {{ data.path }}</a></h5>
     {% endfor %}
 </div>
 </body>
