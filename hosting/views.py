@@ -12,6 +12,12 @@ def index(request):
     return render(request, "hosting/index.html")
 
 
+def hosting_list(request):
+    html_objects = HTML.objects.all()
+    context = {"objects": html_objects}
+    return render(request, "hosting/lists.html", context)
+
+
 def detail(request, path):
     ip_address = get_client_ip(request)
     html = get_object_or_404(HTML, path=path).html

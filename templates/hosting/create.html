@@ -52,13 +52,12 @@
             <label for="floatingTextarea2">HTML!!!!</label>
         </div>
         <div class="mb-3">
-            <h4>Desired URL path<h4 id="url-message"></h4></h4>
+            <h4>Desired URL path<h4 id="url-message"></h4>{% if error %}<h4>{{ error }}</h4>{% endif %}</h4>
             <div class="input-group">
                 <span class="input-group-text" id="basic-addon3">https://known.kr/</span>
                 <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4"
                        name="path">
             </div>
-            <div class="form-text" id="basic-addon4">If left blank, it will be assigned as a random string.</div>
         </div>
         <button type="button" class="btn btn-outline-dark" id="url-check-button">URL Check</button>
         <button type="button" class="btn btn-outline-dark" id="preview-button">Preview HTML</button>
