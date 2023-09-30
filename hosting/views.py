@@ -1,0 +1,68 @@
+import datetime
+from django.http import JsonResponse, HttpResponse
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.csrf import csrf_exempt
+
+from .models import HTML, Views
+from func.ip import get_client_ip
+
+
+# Create your views here.
+def index(request):
+    return render(request, "hosting/index.html")
+
+
+def detail(request, path):
+    ip_address = get_client_ip(request)
+    html = get_object_or_404(HTML, path=path).html
+    if Views.objects.filter(html__path=path).exists() is False:
+        Views.objects.create(ip_address=ip_address, html=HTML.objects.get(path=path))
+    elif datetime.datetime.now() - Views.objects.filter(html__path=path).last().date >= datetime.timedelta(minutes=1):
+        Views.objects.create(ip_address=ip_address, html=HTML.objects.get(path=path))
+    views = Views.objects.filter(html__path=path).count()
+    html = ("<title>views : " + str(views) + "</title>\n" + html)
+    return HttpResponse(html)
+
+
+def options(request):
+    return render(request, "hosting/options.html")
+
+
+def info(request):
+    return render(request, "hosting/info.html")
+
+
+def precautions(request):
+    return render(request, "hosting/precautions.html")
+
+
+def create(request):
+    if request.method == "POST":
+        ip_address = get_client_ip(request)
+        html = request.POST.get("html", default=None)
+        path = request.POST.get("path", default=None)
+        if HTML.objects.filter(path=path).exists():
+            context = {"error": "Unavailable URL path"}
+            return render(request, "hosting/create.html", context)
+        else:
+            HTML.objects.create(ip_address=ip_address, html=html, path=path)
+        return redirect("hosting_detail", path)
+    return render(request, "hosting/create.html")
+
+
+def checkUrl(request):
+    path = request.GET.get("desiredURL", default=None)
+    path = str(path).replace(" ", "").replace("/", "")
+    is_available = True
+    print(path)
+    if path == "" or path is None or HTML.objects.filter(path=path).exists():
+        is_available = False
+    response_data = {
+        "available": is_available,
+        "path": str(path)
+    }
+    return JsonResponse(response_data)
+
+
+def handler404(request, *args, **argv):
+    return render(request, "hosting/404.html")

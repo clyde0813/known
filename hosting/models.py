@@ -1,0 +1,15 @@
+from django.db import models
+
+
+# Create your models here.
+class HTML(models.Model):
+    ip_address = models.CharField(max_length=50)
+    created_date = models.DateTimeField(auto_now_add=True)
+    html = models.TextField()
+    path = models.CharField(max_length=10000)
+
+
+class Views(models.Model):
+    html = models.ForeignKey(HTML, on_delete=models.CASCADE, name="html")
+    ip_address = models.CharField(max_length=50)
+    date = models.DateTimeField(auto_now_add=True)

@@ -1,0 +1,12 @@
+from django.urls import path, include
+from . import views
+
+urlpatterns = [
+    path("", views.index, name="hosting_index"),
+    path("<str:path>", views.detail, name="hosting_detail"),
+    path("@/options", views.options, name="hosting_options"),
+    path("@/info", views.info, name="hosting_info"),
+    path("@/precautions", views.precautions, name="hosting_precautions"),
+    path("@/create", views.create, name="hosting_create"),
+    path("@/check-url", views.checkUrl, name="hosting_check-url"),
+]
