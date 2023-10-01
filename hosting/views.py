@@ -19,15 +19,18 @@ def hosting_list(request):
 
 
 def detail(request, path):
+    html = HTML.objects.filter(path=path).get().html
+    if HTML.objects.filter(path=path).exists() is False:
+        return None
     ip_address = get_client_ip(request)
-    html = get_object_or_404(HTML, path=path).html
     if Views.objects.filter(html__path=path).exists() is False:
         Views.objects.create(ip_address=ip_address, html=HTML.objects.get(path=path))
-    elif datetime.datetime.now() - Views.objects.filter(html__path=path).last().date >= datetime.timedelta(minutes=1):
+    elif datetime.datetime.now() - Views.objects.filter(html__path=path).last().date >= datetime.timedelta(
+            minutes=1):
         Views.objects.create(ip_address=ip_address, html=HTML.objects.get(path=path))
     views = Views.objects.filter(html__path=path).count()
-    html = ("<title>views : " + str(views) + "</title>\n" + html)
-    return HttpResponse(html)
+    context = {"path": path, "views": views, "html": html}
+    return render(request, "hosting/detail.html", context)
 
 
 def options(request):
@@ -72,3 +75,8 @@ def checkUrl(request):
 
 def handler404(request, *args, **argv):
     return render(request, "hosting/404.html")
+
+
+def ads_txt(request):
+    text = "google.com, pub-3017845272648516, DIRECT, f08c47fec0942fa0"
+    return HttpResponse(text)
