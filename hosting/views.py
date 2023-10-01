@@ -19,9 +19,7 @@ def hosting_list(request):
 
 
 def detail(request, path):
-    html = HTML.objects.filter(path=path).get().html
-    if HTML.objects.filter(path=path).exists() is False:
-        return None
+    html = get_object_or_404(HTML, path=path).html
     ip_address = get_client_ip(request)
     if Views.objects.filter(html__path=path).exists() is False:
         Views.objects.create(ip_address=ip_address, html=HTML.objects.get(path=path))
