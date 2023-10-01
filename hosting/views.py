@@ -3,7 +3,7 @@ from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
 
-from .models import HTML, Views
+from .models import HTML, Views, UnavailablePath
 from func.ip import get_client_ip
 
 
@@ -50,7 +50,15 @@ def create(request):
         ip_address = get_client_ip(request)
         html = request.POST.get("html", default=None)
         path = request.POST.get("path", default=None)
+        path = str(path).replace(" ", "").replace("/", "")
+        is_available = True
+        if len(path) >= 1000:
+            is_available = False
+        if UnavailablePath.objects.filter(path=path).exists():
+            is_available = False
         if HTML.objects.filter(path=path).exists():
+            is_available = False
+        if is_available is False:
             context = {"error": "Unavailable URL path"}
             return render(request, "hosting/create.html", context)
         else:
@@ -64,7 +72,11 @@ def checkUrl(request):
     path = str(path).replace(" ", "").replace("/", "")
     is_available = True
     print(path)
-    if path == "" or path is None or HTML.objects.filter(path=path).exists():
+    if len(path) >= 1000:
+        is_available = False
+    if UnavailablePath.objects.filter(path=path).exists():
+        is_available = False
+    if HTML.objects.filter(path=path).exists():
         is_available = False
     response_data = {
         "available": is_available,
