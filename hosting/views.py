@@ -45,6 +45,9 @@ def precautions(request):
 
 def create(request):
     if request.method == "POST":
+        if len(request.body) >= 1000000:
+            context = {"html_error": "The HTML size is too large. Please upload it under 1MB."}
+            return render(request, "hosting/create.html", context)
         ip_address = get_client_ip(request)
         html = request.POST.get("html", default=None)
         path = request.POST.get("path", default=None)
@@ -57,7 +60,7 @@ def create(request):
         if HTML.objects.filter(path=path).exists():
             is_available = False
         if is_available is False:
-            context = {"error": "Unavailable URL path"}
+            context = {"path_error": "Unavailable URL path"}
             return render(request, "hosting/create.html", context)
         else:
             HTML.objects.create(ip_address=ip_address, html=html, path=path)
@@ -69,7 +72,6 @@ def checkUrl(request):
     path = request.GET.get("desiredURL", default=None)
     path = str(path).replace(" ", "").replace("/", "")
     is_available = True
-    print(path)
     if len(path) >= 1000:
         is_available = False
     if UnavailablePath.objects.filter(path=path).exists():
