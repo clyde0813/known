@@ -7,8 +7,28 @@
     <meta name="keywords" content="Known, web pages, HTML">
     <title>Known - Create Web Pages Effortlessly</title>
     {% include "hosting/adsense_snippet.html" %}
+    <style>
+        .view-counter {
+            position: fixed;
+            width: 100px;
+            height: 40px;
+            bottom: 20px;
+            right: 20px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
+<div class="view-counter">
+    <h1 style="font-size: 20px">views: {{ views }}</h1>
+</div>
 {{ html|safe }}
 </body>
 </html>
