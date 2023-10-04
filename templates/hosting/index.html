@@ -1,3 +1,4 @@
+{% load static %}
 {% include "common/layout.html" %}
 {% block style %}
     <style>
@@ -9,7 +10,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 90vh;
+            height: 100vh;
             overflow: hidden;
         }
 
@@ -25,11 +26,21 @@
             margin-top: 1vh;
         }
 
+        .start-container {
+            margin-top: 10vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
         .btn {
-            margin-top: 5vh;
             padding: 12px 30px;
             font-size: 24px;
+        }
 
+        img {
+            width: 40%;
         }
     </style>
 {% endblock %}
@@ -37,8 +48,11 @@
     <div class="container">
         <h1>Welcome to Kn👻wn!</h1>
         <p>Your one-stop solution for turning HTML into web pages with ease.</p>
-        <button type="button" class="btn btn-outline-dark" onclick="location.href='{% url 'hosting_options' %}'">Get
-            started
-        </button>
+        <div class="start-container">
+            <img src="{% static 'gif/nyan-cat.gif' %}" alt="nyan-cat">
+            <button type="button" class="btn btn-outline-dark" onclick="location.href='{% url 'hosting_options' %}'">Get
+                started
+            </button>
+        </div>
     </div>
 {% endblock %}

@@ -9,12 +9,16 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 90vh;
-            overflow: hidden;
         }
 
         .container {
+            margin-top: 10vh;
+            margin-bottom: 10vh;
             width: 90%;
+        }
+
+        .video-wrap {
+            margin-bottom: 2vh;
         }
 
         h1 {
@@ -26,8 +30,27 @@
 {% endblock %}
 {% block content %}
     <div class="container">
-        <h1>What is this service?</h1>
+        <h1>What is Known?</h1>
+        <h4>Introduce</h4>
         <p>This service hosts the entire HTML when you upload it, allowing you to showcase your self-made HTML pages to
             a wide audience. Furthermore, it also provides view counts!</p>
+        <p>Did you want to create HTML but didn't want to show it to people? We can help you bring that dream to life
+            for free. Showcase your beautifully crafted first HTML page to your friends, family, and people all around
+            the world!</p>
+        <h4>First things first</h4>
+        <p>Create your HTML with care. If you want to learn how to create HTML, check out the YouTube link below! This
+            guy teaches very kindly.</p>
+        <div class="video-wrap">
+            <iframe width="80%" height="200px" src="https://www.youtube.com/embed/qz0aGYrrlhU?si=157_SeV-vMBulDi2"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+        </div>
+        <h4>Let's roll!</h4>
+        <p>If you've already created your HTML, <a href="{% url 'hosting_create' %}">go here and paste it.</a> Then,
+            enter your desired domain path, and
+            everything will be ready. Show the world the brilliance of your HTML!</p>
+        <h4>Additional Function</h4>
+        <p>Providing view count on the bottom right is a bonus.</p>
     </div>
 {% endblock %}
