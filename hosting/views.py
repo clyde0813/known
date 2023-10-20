@@ -19,7 +19,7 @@ def results(request):
     if sort == "alphabet":
         html_objects = HTML.objects.all().order_by("path")
     elif sort == "views":
-        html_objects = HTML.objects.all().annotate(views_count=Count("views")).order_by("views_count")
+        html_objects = HTML.objects.all().annotate(views_count=Count("views")).order_by("-views_count")
     elif sort == "latest":
         html_objects = HTML.objects.all().order_by("-created_date")
     elif sort == "date":
