@@ -5,10 +5,12 @@ urlpatterns = [
     path("", views.index, name="hosting_index"),
     path("ads.txt", views.ads_txt),
     path("<str:path>", views.detail, name="hosting_detail"),
-    path("@/options", views.options, name="hosting_options"),
     path("@/info", views.info, name="hosting_info"),
-    path("@/list", views.hosting_list, name="hosting_list"),
-    path("@/precautions", views.precautions, name="hosting_precautions"),
+    path("@/learn", views.learn, name="hosting_learn"),
+    path("@/results", views.results, name="hosting_results"),
+    path("@/warning", views.warning, name="hosting_warning"),
     path("@/create", views.create, name="hosting_create"),
     path("@/check-url", views.checkUrl, name="hosting_check-url"),
+
+    path("@/toy", include("toy.urls")),
 ]

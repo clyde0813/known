@@ -1,0 +1,42 @@
+{% load static %}
+{% include "common/layout.html" %}
+{% block style %}
+    <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
+{% endblock %}
+{% block content %}
+    <div class="mt-4 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Resources</h2>
+            <p class="lead fw-normal">
+                File uploads are not possible. Therefore, CSS and JS must be written directly in HTML or referenced via
+                links, and files such as images should be loaded through links.
+            </p>
+        </div>
+    </div>
+    <div class="mt-5 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Size</h2>
+            <p class="lead fw-normal">
+                The HTML size must not exceed 1MB.
+            </p>
+        </div>
+    </div>
+    <div class="mt-5 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Deletion policy</h2>
+            <p class="lead fw-normal">
+                Pages and links with fewer than 10 views in the last 30 days will be deleted. Naturally, any content
+                containing illegal material will be removed immediately.
+            </p>
+        </div>
+    </div>
+    <div class="mt-5 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Ads</h2>
+            <p class="lead fw-normal">
+                You may see advertisements as they are essential for the operation of our service. Your understanding is
+                greatly appreciated!
+            </p>
+        </div>
+    </div>
+{% endblock %}

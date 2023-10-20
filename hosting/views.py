@@ -1,4 +1,6 @@
 import datetime
+
+from django.db.models import Count
 from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
@@ -12,10 +14,20 @@ def index(request):
     return render(request, "hosting/index.html")
 
 
-def hosting_list(request):
-    html_objects = HTML.objects.all()
+def results(request):
+    sort = request.GET.get("sort", default=None)
+    if sort == "alphabet":
+        html_objects = HTML.objects.all().order_by("path")
+    elif sort == "views":
+        html_objects = HTML.objects.all().annotate(views_count=Count("views")).order_by("views_count")
+    elif sort == "latest":
+        html_objects = HTML.objects.all().order_by("-created_date")
+    elif sort == "date":
+        html_objects = HTML.objects.all().order_by("created_date")
+    else:
+        html_objects = HTML.objects.all().order_by("-created_date")
     context = {"objects": html_objects}
-    return render(request, "hosting/lists.html", context)
+    return render(request, "hosting/results.html", context)
 
 
 def detail(request, path):
@@ -31,16 +43,16 @@ def detail(request, path):
     return render(request, "hosting/detail.html", context)
 
 
-def options(request):
-    return render(request, "hosting/options.html")
-
-
 def info(request):
     return render(request, "hosting/info.html")
 
 
-def precautions(request):
-    return render(request, "hosting/precautions.html")
+def learn(request):
+    return render(request, "hosting/learn.html")
+
+
+def warning(request):
+    return render(request, "hosting/warning.html")
 
 
 def create(request):

@@ -1,24 +1,16 @@
+{% load static %}
 {% include "common/layout.html" %}
 {% block style %}
-    <style>
-        body {
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 90vh;
-        }
-
-        .container {
-            width: 90%;
-        }
-    </style>
+    <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
 {% endblock %}
 {% block content %}
-    <div class="container">
-        <h1>404</h1>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mt-5 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Boo 👻</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">404</h2>
+            <p class="lead fw-normal">
+                There's nothing here. Trust me!
+            </p>
+        </div>
     </div>
 {% endblock %}

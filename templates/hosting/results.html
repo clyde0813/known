@@ -1,0 +1,42 @@
+{% load static %}
+{% include "common/layout.html" %}
+{% block style %}
+    <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
+    <script src="{% static 'js/results.js' %}"></script>
+{% endblock %}
+{% block content %}
+    <div class="mt-4 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Amazing Web Pages by Users</h2>
+            <p class="lead fw-normal">
+                Take a Look at What Other Users Have Created!
+            </p>
+            <div class="btn-group">
+                <button type="button" class="btn btn-danger dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    Sort by
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="{% url 'hosting_results' %}?sort=latest">Latest</a></li>
+                    <li><a class="dropdown-item" href="{% url 'hosting_results' %}?sort=date">Date</a></li>
+                    <li><a class="dropdown-item" href="{% url 'hosting_results' %}?sort=alphabet">Alphabetically</a>
+                    </li>
+                    <li><a class="dropdown-item" href="{% url 'hosting_results' %}?sort=views">Views</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8 mx-auto pb-3 mb-3 mb-md-5 row row-cols-3 g-3">
+        {% for data in objects %}
+            <div class="col">
+                <div class="m-1 card" onclick="location.href='{% url 'hosting_detail' data.path %}'">
+                    <iframe src="https://knwon.kr/{{ data.path }}" class="card-img-top" id="iframe"
+                            onload="load_pop('https://known.kr/{{ data.path }}')"></iframe>
+                    <div class="card-body">
+                        <p class="card-text" style="font-weight: 400">{{ data.path }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

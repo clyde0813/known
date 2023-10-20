@@ -1,0 +1,17 @@
+.bd-masthead {
+    padding: 3rem 0;
+background: linear-gradient(180deg, rgb(123, 96, 197) 0%, rgb(33, 37, 25) 100%);}
+
+h1 {
+    font-size: 4rem;
+}
+
+.lead {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(222, 226, 230, 0.75);
+}
+
+.btn-primary {
+    width: 150px
+}

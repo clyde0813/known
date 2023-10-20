@@ -1,56 +1,51 @@
+{% load static %}
 {% include "common/layout.html" %}
 {% block style %}
-    <style>
-        body {
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .container {
-            margin-top: 10vh;
-            margin-bottom: 10vh;
-            width: 90%;
-        }
-
-        .video-wrap {
-            margin-bottom: 2vh;
-        }
-
-        h1 {
-            margin-bottom: 2vh;
-        }
-
-
-    </style>
+    <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
 {% endblock %}
 {% block content %}
-    <div class="container">
-        <h1>What is Known?</h1>
-        <h4>Introduce</h4>
-        <p>This service hosts the entire HTML when you upload it, allowing you to showcase your self-made HTML pages to
-            a wide audience. Furthermore, it also provides view counts!</p>
-        <p>Did you want to create HTML but didn't want to show it to people? We can help you bring that dream to life
-            for free. Showcase your beautifully crafted first HTML page to your friends, family, and people all around
-            the world!</p>
-        <h4>First things first</h4>
-        <p>Create your HTML with care. If you want to learn how to create HTML, check out the YouTube link below! This
-            guy teaches very kindly.</p>
-        <div class="video-wrap">
-            <iframe width="80%" height="200px" src="https://www.youtube.com/embed/qz0aGYrrlhU?si=157_SeV-vMBulDi2"
-                    title="YouTube video player" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen></iframe>
+    <div class="mt-4 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">😎</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Dedicate to coding beginners.</h2>
+            <p class="lead fw-normal">
+                Have you ever reminisced about the early days of learning programming and crafting your first HTML
+                pages? That exhilarating mix of excitement, curiosity, and perhaps a touch of frustration as you pieced
+                together your code. For many of us, it's a nostalgic journey into the world of coding and web
+                development.
+                <br><br>
+                But there was always that lingering sense of disappointment, wasn't there? The desire to showcase your
+                creations and share your coding journey with others, only to be met with complexities and obstacles. It
+                left an unfulfilled yearning to let your work shine and connect with a like-minded community.
+                <br><br>
+                That's where we come in. Our web service is here to bridge that gap between your passion for coding and
+                your desire to present it to the world. We understand the yearning for a seamless experience, where your
+                HTML is transformed into beautifully designed web content without the fuss. Our mission is to empower
+                you to effortlessly showcase your work, no matter where you are in your coding journey.
+                <br><br>
+                With our user-friendly platform, you can finally bring your HTML to life and connect with a community
+                that shares your enthusiasm. Whether you're a beginner or a seasoned developer, we're here to support
+                you in creating web pages that reflect your passion and skills.
+                <br><br>
+                Join us on this journey and let your code be a source of inspiration for others. It's time to turn that
+                'what if' into 'look what I've created!'
+                <br><br>
+                -from Clyde, who developed this service.
+            </p>
         </div>
-        <h4>Let's roll!</h4>
-        <p>If you've already created your HTML, <a href="{% url 'hosting_create' %}">go here and paste it.</a> Then,
-            enter your desired domain path, and
-            everything will be ready. Show the world the brilliance of your HTML!</p>
-        <h4>Additional Function</h4>
-        <p>Providing view count on the bottom right is a bonus.</p>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">👻</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Introduce</h2>
+            <p class="lead fw-normal">
+                This service hosts the entire HTML when you upload it, allowing you to showcase your self-made HTML
+                pages to a wide audience. Furthermore, it also provides view counts!
+                <br><br>
+                Did you want to create HTML but didn't want to show it to people? We can help you bring that dream to
+                life for free. Showcase your beautifully crafted first HTML page to your friends, family, and people all
+                around the world!
+            </p>
+        </div>
     </div>
 {% endblock %}

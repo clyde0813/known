@@ -1,0 +1,28 @@
+.modal-header {
+    color: #dee2e6;
+    background: #212519;
+}
+
+.btn-close {
+    color: #dee2e6;
+}
+
+.btn-primary {
+    width: 150px;
+    margin-right: 0.5rem;
+}
+
+#html-textarea {
+    color: #00FF00;
+    background: black;
+}
+
+#basic-addon3 {
+    color: #dee2e6;
+    background: #212519;
+}
+
+#basic-url {
+    color: #dee2e6;
+    background: #212519;
+}

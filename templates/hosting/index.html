@@ -1,58 +1,70 @@
 {% load static %}
 {% include "common/layout.html" %}
 {% block style %}
-    <style>
-        body {
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .container {
-            width: 90%;
-            text-align: center;
-        }
-
-        h1 {
-        }
-
-        p {
-            margin-top: 1vh;
-        }
-
-        .start-container {
-            margin-top: 10vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            font-size: 24px;
-        }
-
-        img {
-            width: 40%;
-        }
-    </style>
+    <link href="{% static 'css/index.css' %}" rel="stylesheet" type="text/css">
 {% endblock %}
 {% block content %}
-    <div class="container">
-        <h1>Welcome to Kn👻wn!</h1>
-        <p>Your one-stop solution for turning HTML into web pages with ease.</p>
-        <div class="start-container">
-            <img src="{% static 'gif/nyan-cat.gif' %}" alt="nyan-cat">
-            <button type="button" class="btn btn-outline-dark" onclick="location.href='{% url 'hosting_options' %}'">Get
-                started
-            </button>
+    <div class="bd-masthead mb-5" id="content">
+        <div class="container-xxl bg-gutter">
+            <div class="col-md-8 mx-auto text-center">
+                <button type="button" class="mb-4 btn btn-warning position-relative">
+                    Updated on October 19
+                </button>
+                <h1 class="mb-3 fw-semibold lh-1">Welcome to Kn👻wn!</h1>
+                <p class="lead mb-5">Introducing our Known service, where sophistication and simplicity
+                    converge. With a seamless copy-and-paste, we transform your plain HTML text into a masterpiece,
+                    offering a publishing experience that exemplifies elegance and grace.</p>
+                <button type="button" class="mx-2 btn btn-primary btn-lg"
+                        onclick="location.href='{% url 'hosting_results' %}'">Preview
+                </button>
+                <button type="button" class="mx-2 btn btn-primary btn-lg"
+                        onclick="location.href='{% url 'hosting_create' %}'">Get started
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-7 mx-auto pb-3 mb-3 mb-md-5 text-md-center">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">🤖</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">What is Known?</h2>
+            <p class="lead fw-normal">
+                This service hosts the entire HTML when you upload it, allowing you to showcase your self-made HTML
+                pages to a wide audience. Furthermore, it also provides view counts!
+                <br><br>
+                Did you want to create HTML but didn't want to show it to people? We can help you bring that dream to
+                life for free. Showcase your beautifully crafted first HTML page to your friends, family, and people all
+                around the world!
+            </p>
+        </div>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-7 mx-auto pb-3 mb-3 mb-md-5 text-md-center">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">🥳</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">How do I use the service?</h2>
+            <p class="lead fw-normal">
+                If you've already created your HTML, go "Get started". Then, enter your desired domain path, and
+                everything will be ready. Show the world the brilliance of your HTML!
+            </p>
+        </div>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-7 mx-auto pb-3 mb-3 mb-md-5 text-md-center">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">🖥</h2>
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Features</h2>
+            <p class="lead fw-normal">
+                You can host HTML files at your desired location, edit HTML content, access a list of user-created web
+                pages, and keep track of web page view counts. More features are in the pipeline, so stay tuned!
+            </p>
+        </div>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-7 mx-auto pb-3 mb-3 mb-md-5 text-md-center">
+            {#            <h2 class="display-5 mb-3 fw-semibold lh-sm">🥳</h2>#}
+            {#            <h2 class="display-5 mb-3 fw-semibold lh-sm">Features</h2>#}
+            {#            <p class="lead fw-normal">#}
+            {#                You can host HTML files at your desired location, edit HTML content, access a list of user-created web#}
+            {#                pages, and keep track of web page view counts. More features are in the pipeline, so stay tuned!#}
+            {#            </p>#}
         </div>
     </div>
 {% endblock %}
