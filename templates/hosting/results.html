@@ -1,7 +1,7 @@
 {% load static %}
 {% include "common/layout.html" %}
 {% block style %}
-    <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
+    <link href="{% static 'css/results.css' %}" rel="stylesheet" type="text/css">
     <script src="{% static 'js/results.js' %}"></script>
 {% endblock %}
 {% block content %}
@@ -30,7 +30,7 @@
         {% for data in objects %}
             <div class="col">
                 <div class="m-1 card" onclick="location.href='{% url 'hosting_detail' data.path %}'">
-                    <iframe src="https://known.kr/{{ data.path }}" class="card-img-top" id="iframe"
+                    <iframe src="https://knwon.kr/{{ data.path }}" class="card-img-top" id="iframe"
                             onload="load_pop('https://known.kr/{{ data.path }}')"></iframe>
                     <div class="card-body">
                         <p class="card-text" style="font-weight: 400">{{ data.path }}</p>
