@@ -12,5 +12,5 @@ urlpatterns = [
     path("@/create", views.create, name="hosting_create"),
     path("@/check-url", views.checkUrl, name="hosting_check-url"),
 
-    path("@/toy", include("toy.urls")),
+    path("@/toys", include("toy.urls")),
 ]
