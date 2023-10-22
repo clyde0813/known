@@ -26,6 +26,11 @@
                               style="height: 400px" name="html">{% if html_error %}
                         {{ html_error }}{% endif %}</textarea>
                 </div>
+                <div class="mb-4 form-floating">
+                    <h4>Enter description.</h4>
+                    <textarea class="form-control" placeholder="HTML!!" id="html-textarea"
+                              style="height: 100px" name="description"></textarea>
+                </div>
                 <div class="mb-4">
                     <h4>Desired URL path<h4 id="url-message"></h4>{% if error %}<h4>{{ path_error }}</h4>{% endif %}
                     </h4>
@@ -36,9 +41,9 @@
                                name="path">
                     </div>
                 </div>
-                <button type="button" class="btn btn-primary" id="url-check-button">URL Check</button>
-                <button type="button" class="btn btn-primary" id="preview-button">Preview HTML</button>
-                <button type="submit" class="btn btn-primary" id="save-button" disabled>Save</button>
+                <button type="button" class="mt-1 btn btn-primary" id="url-check-button">URL Check</button>
+                <button type="button" class="mt-1 btn btn-primary" id="preview-button">Preview HTML</button>
+                <button type="submit" class="mt-1 btn btn-primary" id="save-button" disabled>Save</button>
             </form>
         </div>
     </div>

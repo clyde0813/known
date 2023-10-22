@@ -7,6 +7,7 @@ class HTML(models.Model):
     created_date = models.DateTimeField(auto_now_add=True)
     html = models.TextField()
     path = models.CharField(max_length=1000)
+    description = models.CharField(max_length=1000, default=None, null=True, blank=True)
 
 
 class Views(models.Model):
@@ -17,3 +18,8 @@ class Views(models.Model):
 
 class UnavailablePath(models.Model):
     path = models.CharField(max_length=1000, null=True, blank=True)
+
+
+class PatchNote(models.Model):
+    created_date = models.DateField()
+    content = models.TextField()

@@ -26,12 +26,16 @@
     </div>
     <div class="col-lg-8 mx-auto pb-3 mb-3 mb-md-5 row row-cols-3 g-3">
         {% for data in objects %}
-            <div class="col">
-                <div class="m-1 card" onclick="location.href='{% url 'toy_detail' data.path %}'">
-                    <iframe src="https://known.kr/@/toys/{{ data.path }}" class="card-img-top" id="iframe"
-                            onload="load_pop('https://known.kr/@/toys/{{ data.path }}"></iframe>
+            <div class="col-sm-6">
+                <div class="card">
                     <div class="card-body">
-                        <p class="card-text" style="font-weight: 400">{{ data.name }}</p>
+                        <h5 class="card-title">{{ data.path }}</h5>
+                        {% if data.description %}
+                            <p class="card-text">{{ data.description|linebreaksbr }}<br></p>
+                        {% else %}
+                            <p class="card-text"><br></p>
+                        {% endif %}
+                        <a href="{% url 'toy_detail' data.path %}" class="btn btn-primary">Explore</a>
                     </div>
                 </div>
             </div>

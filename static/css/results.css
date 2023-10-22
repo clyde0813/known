@@ -1,3 +1,9 @@
 iframe {
     pointer-events: none;
 }
+
+.card{
+    color: #dee2e6;
+    background: #212519;
+    border: solid 1px #dee2e6;
+}

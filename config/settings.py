@@ -24,7 +24,7 @@ def get_secret(setting):
 SECRET_KEY = get_secret("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*', 'known.kr']
 
@@ -147,3 +147,11 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'collectstatic')
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+#
+# AWS_ACCESS_KEY_ID = get_secret('AWS_USER')
+# AWS_SECRET_ACCESS_KEY = get_secret('AWS_PASSWORD')
+# # Depending on the AWS account used, you might also need to declare AWS_SESSION_TOKEN as an environment variable
+#
+# AWS_STORAGE_BUCKET_NAME = 'chatty-s3-bucket'
