@@ -4,6 +4,11 @@
     <link href="{% static 'css/text.css' %}" rel="stylesheet" type="text/css">
 {% endblock %}
 {% block content %}
+    <div class="mt-4 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-2">
+            <h2 class="display-5 fw-semibold lh-sm">Patch Notes 🐶</h2>
+        </div>
+    </div>
     {% for data in objects %}
         <div class="mt-4 container-xxl bd-gutter masthead-followup">
             <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
