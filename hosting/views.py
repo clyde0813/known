@@ -3,6 +3,7 @@ from django.db.models import Count
 from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import HTML, Views, UnavailablePath, PatchNote
+from toy.models import HTML as Toys_HTML
 from func.ip import get_client_ip
 
 
@@ -119,3 +120,18 @@ def handler404(request, *args, **argv):
 def ads_txt(request):
     text = "google.com, pub-3017845272648516, DIRECT, f08c47fec0942fa0"
     return HttpResponse(text)
+
+
+def robots_txt(request):
+    return render(request, "common/robots.txt", content_type='text/txt')
+
+
+def sitemap_xml(request):
+    url_paths = ["@/info", "@/learn", "@/warning", "@/results", "@/create", "@/toys", "@/patch-notes"]
+    results_path = list(HTML.objects.all().values_list("path", flat=True))
+    toys_path = []
+    for i in list(Toys_HTML.objects.all().values_list("path", flat=True)):
+        toys_path.append("@/toys/" + i)
+    paths = url_paths + results_path + toys_path
+    context = {"paths": paths}
+    return render(request, "common/sitemap.xml", context=context, content_type='text/xml')

@@ -4,6 +4,8 @@ from . import views
 urlpatterns = [
     path("", views.index, name="hosting_index"),
     path("ads.txt", views.ads_txt),
+    path("robots.txt", views.robots_txt),
+    path("sitemap.xml", views.sitemap_xml),
     path("<str:path>", views.detail, name="hosting_detail"),
     path("@/info", views.info, name="hosting_info"),
     path("@/learn", views.learn, name="hosting_learn"),
