@@ -2,12 +2,10 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
         <sitemap>
             <loc>https://known.kr</loc>
-            <lastmod>{% now "SHORT_DATETIME_FORMAT" %}</lastmod>
         </sitemap>
     {% for path in paths %}
         <sitemap>
             <loc>https://known.kr/{{ path }}</loc>
-            <lastmod>{% now "SHORT_DATETIME_FORMAT" %}</lastmod>
         </sitemap>
     {% endfor %}
 </sitemapindex>
