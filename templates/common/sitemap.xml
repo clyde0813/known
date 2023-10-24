@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        <sitemap>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
             <loc>https://known.kr</loc>
-        </sitemap>
+        </url>
     {% for path in paths %}
-        <sitemap>
+        <url>
             <loc>https://known.kr/{{ path }}</loc>
-        </sitemap>
+        </url>
     {% endfor %}
-</sitemapindex>
+</urlset>
