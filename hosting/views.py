@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import HTML, Views, UnavailablePath, PatchNote
 from toy.models import HTML as Toys_HTML
 from func.ip import get_client_ip
+from func.path_func import path_adjust, path_check
 
 
 # Create your views here.
@@ -64,24 +65,12 @@ def create(request):
             ip_address = get_client_ip(request)
             html = request.POST.get("html", default=None)
             description = request.POST.get("description", default=None)
-            path = request.POST.get("path", default=None)
-            path = str(path).replace(" ", "").replace("/", "")
-            is_available = True
-            if len(path) >= 1000:
-                is_available = False
-            if UnavailablePath.objects.filter(path=path).exists():
-                is_available = False
-            if HTML.objects.filter(path=path).exists():
-                is_available = False
+            path = path_adjust(request.POST.get("path", default=None))
+            is_available = path_check(path)
             if is_available is False:
                 context = {"path_error": "Unavailable URL path"}
                 return render(request, "hosting/create.html", context)
-            # if datetime.datetime.now() - HTML.objects.filter(
-            #         ip_address=get_client_ip(request)).last().date >= datetime.timedelta(
-            #         minutes=5):
-            #     context = {"html_error": ""}
-            #     return render(request, "hosting/create.html", context)
-            if is_available:
+            else:
                 HTML.objects.create(ip_address=ip_address, html=html, description=description, path=path)
             return redirect("hosting_detail", path)
         except Exception as e:
@@ -91,18 +80,11 @@ def create(request):
 
 
 def checkUrl(request):
-    path = request.GET.get("desiredURL", default=None)
-    path = str(path).replace(" ", "").replace("/", "")
-    is_available = True
-    if len(path) >= 1000:
-        is_available = False
-    if UnavailablePath.objects.filter(path=path).exists():
-        is_available = False
-    if HTML.objects.filter(path=path).exists():
-        is_available = False
+    path = path_adjust(request.GET.get("desiredURL", default=None))
+    is_available = path_check(path)
     response_data = {
         "available": is_available,
-        "path": str(path)
+        "path": path
     }
     return JsonResponse(response_data)
 

@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     } else {
                         saveButton.disabled = true
+                        urlInput.value = ''
                         urlMessage.style.color = 'red'
                         urlMessage.textContent = 'Unavailable!';
                     }
