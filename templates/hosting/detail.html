@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3017845272648516"
+            crossorigin="anonymous"></script>
     {% include 'common/meta.html' %}
     {% include "common/favicon.html" %}
     <style>
         .view-counter {
             position: fixed;
-            width: 100px;
-            height: 40px;
+            width: auto;
+            height: 100px;
             bottom: 20px;
             right: 20px;
             color: white;
-            background-color: rgba(0, 0, 0, 0.2);
+            padding: 0 20px 0 20px;
+            background-color: rgba(0, 0, 0, 0.8);
             border-radius: 10px;
             text-align: center;
             display: flex;
@@ -24,7 +27,8 @@
     </style>
 </head>
 <body>
-<div class="view-counter">
+<div class="view-counter" onclick="location.href='{% url 'hosting_index' %}'">
+    <h1 style="font-size: 20px">kn👻wn.kr</h1>
     <h1 style="font-size: 20px">views: {{ views }}</h1>
 </div>
 {{ html|safe }}
