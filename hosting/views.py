@@ -79,8 +79,8 @@ def create(request):
     return render(request, "hosting/create.html")
 
 
-def ai_create(request):
-    return render(request, "hosting/ai.html")
+# def ai_create(request):
+#     return render(request, "hosting/ai.html")
 
 
 def patchNote(request):

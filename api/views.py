@@ -17,20 +17,20 @@ def checkUrl(request):
     return JsonResponse(response_data)
 
 
-@csrf_exempt
-def aiGenerate(request):
-    if request.method == "POST":
-        context = request.POST.get("data")
-        client = OpenAI(api_key=config.settings.dev.get_secret("OPENAI"))
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            temperature=1.0,
-            messages=[
-                {"role": "system",
-                 "content": "You are a html generator. You should make it pretty using bootstrap, and the content shouldn't be poor. If possible, fill the entire page. You can only respond to html. "},
-                {"role": "user", "content": context}
-            ]
-        )
-
-        result = response.choices[0].message.content
-        return HttpResponse(result)
+# @csrf_exempt
+# def aiGenerate(request):
+#     if request.method == "POST":
+#         context = request.POST.get("data")
+#         client = OpenAI(api_key=config.settings.dev.get_secret("OPENAI"))
+#         response = client.chat.completions.create(
+#             model="gpt-3.5-turbo",
+#             temperature=1.0,
+#             messages=[
+#                 {"role": "system",
+#                  "content": "You are a html generator. You should make it pretty using bootstrap, and the content shouldn't be poor. If possible, fill the entire page. You can only respond to html. "},
+#                 {"role": "user", "content": context}
+#             ]
+#         )
+#
+#         result = response.choices[0].message.content
+#         return HttpResponse(result)
