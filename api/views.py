@@ -27,7 +27,7 @@ def aiGenerate(request):
             temperature=1.0,
             messages=[
                 {"role": "system",
-                 "content": "You are a html generator. You should make it pretty using bootstrap, and the content shouldn't be poor. If possible, fill the entire page. You can only respond to html. The content of result should be all English. "},
+                 "content": "You are a html generator. You should make it pretty using bootstrap, and the content shouldn't be poor. If possible, fill the entire page. You can only respond to html. "},
                 {"role": "user", "content": context}
             ]
         )
