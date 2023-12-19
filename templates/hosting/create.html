@@ -11,6 +11,9 @@
             <p class="lead fw-normal">
                 Show the world your amazing HTML!
             </p>
+            <p class="lead fw-normal">
+                First, write down the HTML, then check the desired URL path. If it is available, press the save button.
+            </p>
             <button type="button" class="btn btn-warning"
                     onclick="location.href='{% url 'hosting_warning' %}'">Check the precautions.
             </button>
@@ -21,14 +24,14 @@
             <form action="{% url 'hosting_create' %}" method="post">
                 {% csrf_token %}
                 <div class="mb-4 form-floating">
-                    <h4>Enter your HTML.</h4>
-                    <textarea class="form-control" placeholder="HTML!!" id="html-textarea"
+                    <h4>Write down your HTML.</h4>
+                    <textarea class="form-control" placeholder="HTML !!" id="html-textarea"
                               style="height: 400px" name="html">{% if html_error %}
                         {{ html_error }}{% endif %}</textarea>
                 </div>
                 <div class="mb-4 form-floating">
                     <h4>Enter description.</h4>
-                    <textarea class="form-control" placeholder="HTML!!" id="html-textarea"
+                    <textarea class="form-control" placeholder="Description !!" id="html-textarea"
                               style="height: 100px" name="description"></textarea>
                 </div>
                 <div class="mb-4">

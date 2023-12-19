@@ -1,0 +1,117 @@
+{% load static %}
+{% include "common/layout.html" %}
+{% block style %}
+    <link href="{% static 'css/create.css' %}" rel="stylesheet" type="text/css">
+    <script src="{% static 'js/create.js' %}"></script>
+{% endblock %}
+{% block content %}
+    <div class="mt-4 container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-md-5">
+            <h2 class="display-5 mb-3 fw-semibold lh-sm">Known AI 🤖</h2>
+            <p class="lead fw-normal">
+                Known HTML generating service - beta
+            </p>
+        </div>
+    </div>
+    <div class="container-xxl bd-gutter masthead-followup">
+        <div class="col-lg-10 mx-auto pb-3 mb-3 mb-md-5">
+            <div class="mb-4 form-floating">
+                <h4>Write down what you want.</h4>
+                <textarea class="form-control"
+                          placeholder="ex) Write the html to use as the product sales page."
+                          id="ai-textarea"
+                          style="height: 200px" name="content"></textarea>
+                <button type="button" class="mt-4 btn btn-primary" id="ai-button">Generate</button>
+            </div>
+            <form action="{% url 'hosting_create' %}" method="post">
+                {% csrf_token %}
+                <div class="mb-4 form-floating">
+                    <h4>Result</h4>
+                    <textarea class="form-control" placeholder="" id="html-textarea"
+                              style="height: 400px" name="html">{% if html_error %}
+                        {{ html_error }}{% endif %}</textarea>
+                </div>
+                <div class="mb-4 form-floating">
+                    <h4>Enter description.</h4>
+                    <textarea class="form-control" placeholder="ex) This is the product introduction page."
+                              id="html-textarea"
+                              style="height: 100px" name="description"></textarea>
+                </div>
+                <div class="mb-4">
+                    <h4>Desired URL path<h4 id="url-message"></h4>{% if error %}<h4>{{ path_error }}</h4>{% endif %}
+                    </h4>
+                    <div class="input-group">
+                        <span class="input-group-text" id="basic-addon3">https://known.kr/</span>
+                        <input type="text" class="form-control" id="basic-url"
+                               aria-describedby="basic-addon3 basic-addon4"
+                               name="path">
+                    </div>
+                </div>
+                <button type="button" class="mt-1 btn btn-primary" id="url-check-button">URL Check</button>
+                <button type="button" class="mt-1 btn btn-primary" id="preview-button">Preview HTML</button>
+                <button type="submit" class="mt-1 btn btn-primary" id="save-button" disabled>Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- 모달 창 -->
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal-label">HTML Preview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <iframe id="previewFrame" style="width: 100%; height: 500px;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById("ai-button").addEventListener("click", async function () {
+            // "생성 중..."을 특정 textarea에 표시
+            var textarea = document.getElementById("html-textarea");
+            textarea.value = "Generating...";
+
+            // 특정 URL로 보낼 데이터 및 URL 설정
+            var postData = document.getElementById("ai-textarea").value;
+            var postUrl = "/@/api/ai/generate";
+
+            try {
+                // POST 요청 보내기
+                var response = await postDataToServer(postUrl, postData);
+
+                // 응답값을 textarea에 입력
+                textarea.value = response;
+            } catch (error) {
+                // 요청 실패 시의 처리
+                textarea.value = "POST 요청이 실패하였습니다.";
+                console.error(error);
+            }
+        });
+
+        // Promise를 사용하여 POST 요청을 보내는 함수
+        function postDataToServer(url, data) {
+            return new Promise(function (resolve, reject) {
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST", url, true);
+                xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        resolve(xhr.responseText);
+                    } else {
+                        reject(xhr.statusText);
+                    }
+                };
+
+                xhr.onerror = function () {
+                    reject("네트워크 에러");
+                };
+
+                xhr.send("data=" + encodeURIComponent(data));
+            });
+        }
+    </script>
+{% endblock %}

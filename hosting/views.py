@@ -79,14 +79,8 @@ def create(request):
     return render(request, "hosting/create.html")
 
 
-def checkUrl(request):
-    path = path_adjust(request.GET.get("desiredURL", default=None))
-    is_available = path_check(path)
-    response_data = {
-        "available": is_available,
-        "path": path
-    }
-    return JsonResponse(response_data)
+def ai_create(request):
+    return render(request, "hosting/ai.html")
 
 
 def patchNote(request):

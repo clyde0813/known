@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // 서버로 요청을 보내는 함수
         function checkURLAvailability(url) {
-            return fetch(`/@/check-url?desiredURL=${url}`)
+            return fetch(`/@/api/check-url?desiredURL=${url}`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.available) {

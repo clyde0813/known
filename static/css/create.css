@@ -17,6 +17,11 @@
     background: black;
 }
 
+#ai-textarea {
+    color: #00FF00;
+    background: black;
+}
+
 #basic-addon3 {
     color: #dee2e6;
     background: #212519;
@@ -25,4 +30,12 @@
 #basic-url {
     color: #dee2e6;
     background: #212519;
+}
+
+#html-textarea::placeholder {
+    color: #00FF00;
+}
+
+#ai-textarea::placeholder {
+    color: #00FF00;
 }
